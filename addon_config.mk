@@ -38,7 +38,7 @@ common:
 	# any special flag that should be passed to the linker when using this
 	# addon, also used for system libraries with -lname
 	#ADDON_LDFLAGS = -Llibs/dlib/lib/ -ldlib
-	#ADDON_LDFLAGS = -ldlib
+	ADDON_LDFLAGS = -ldlib
 
 	# linux only, any library that should be included in the project using
 	# pkg-config
@@ -51,7 +51,8 @@ common:
 	# in the src folders in libs and the root of the addon. if your addon needs
 	# to include files in different places or a different set of files per platform
 	# they can be specified here
-	#ADDON_SOURCES = src/%
+	ADDON_SOURCES = src/%
+	#ADDON_SOURCES += libs/dlib/include/all/%
 
 	# some addons need resources to be copied to the bin/data folder of the project
 	# specify here any files that need to be copied, you can use wildcards like * and ?
@@ -67,31 +68,8 @@ common:
 
 	ADDON_SOURCES_EXCLUDE = libs/dlib/include/*
 	ADDON_INCLUDES_EXCLUDE = libs/dlib/include/dlib
-	#ADDON_INCLUDES_EXCLUDE += libs/dlib/include/%
-	ADDON_INCLUDES = libs/dlib/include/
-	ADDON_INCLUDES += src
-
-osx:
-	ADDON_SOURCES_EXCLUDE = libs/dlib/include/%
-	ADDON_INCLUDES_EXCLUDE = libs/dlib/include/dlib
-	ADDON_LIBS = libs/dlib/lib/osx/libdlib.a
-
-android/armeabi-v7a:
-	ADDON_SOURCES_EXCLUDE = libs/dlib/include/*
-	ADDON_INCLUDES_EXCLUDE = libs/dlib/include/dlib
-	#ADDON_INCLUDES_EXCLUDE += libs/dlib/include/%
-	ADDON_LIBS = libs/dlib/lib/android/armeabi-v7a/libdlib.a
-
-android/x86:
-	ADDON_SOURCES_EXCLUDE = libs/dlib/include/*
-	ADDON_INCLUDES_EXCLUDE = libs/dlib/include/dlib
-	#ADDON_INCLUDES_EXCLUDE += libs/dlib/include/%
-	ADDON_LIBS = libs/dlib/lib/android/x86/libdlib.a
-
-vs:
-	ADDON_SOURCES_EXCLUDE = libs/dlib/include/%
-	ADDON_INCLUDES_EXCLUDE = libs/dlib/include/dlib
-	ADDON_LIBS = libs/dlib/lib/win/Release/dlib.lib
-	ADDON_CFLAGS = "/D _USE_MATH_DEFINES"
+	ADDON_INCLUDES_EXCLUDE += libs/dlib/include/%
+	#ADDON_INCLUDES = libs/dlib/include/all/
+	ADDON_INCLUDES = src
 
 

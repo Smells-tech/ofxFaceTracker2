@@ -453,10 +453,10 @@ namespace dlib
             {
                 for (stringmap::const_iterator si = ci->second.begin(); si != ci->second.end(); ++si)
                 {
-                    std::ifstream in(si->second.c_str());
-                    postBody << "--" << mime_boundary << "\r\n"
-                        "Content-Disposition: form-data; name=\"" << ci->first << "\"; filename=\"" << get_basename(si->second) << "\"\r\n\r\n"
-                        << in << "\r\n";
+                    // std::ifstream in(si->second.c_str());
+                    // postBody << "--" << mime_boundary << "\r\n"
+                    //     "Content-Disposition: form-data; name=\"" << ci->first << "\"; filename=\"" << get_basename(si->second) << "\"\r\n\r\n"
+                    //     << in << "\r\n";
                 }
             }
 

@@ -64,6 +64,7 @@ vector<int> ofxFaceTracker2Landmarks::getFeatureIndices(Feature feature) {
         }
         case ALL_FEATURES: return consecutive(0, 68);
     }
+    return consecutive(0,17);
 }
 
 
