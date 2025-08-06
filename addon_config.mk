@@ -39,6 +39,7 @@ common:
 	# addon, also used for system libraries with -lname
 	#ADDON_LDFLAGS = -Llibs/dlib/lib/ -ldlib
 	ADDON_LDFLAGS = -ldlib
+	LDFLAGS += -llapack -lblas -lcblas # Added LDFLAGS for Melle's WSL install
 
 	# linux only, any library that should be included in the project using
 	# pkg-config
